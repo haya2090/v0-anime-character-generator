@@ -1,126 +1,159 @@
-# Anime Character Generator
 
-An AI-powered web application for creating, customizing, and managing anime characters with beautiful AI-generated artwork.
+# 🎨 Anime Character Generator
 
-## Features
+An AI-powered web application that allows users to create, customize, generate, and manage unique anime characters with AI-generated artwork.
 
-- **Character Customization**: Create unique anime characters with customizable appearance (hair color/style, eye color, clothing) and personality traits
-- **AI Image Generation**: Generate stunning anime character artwork powered by Replicate AI using Stable Diffusion
-- **Character Gallery**: Browse, manage, and organize your created characters
-- **Batch Generation**: Create multiple random characters in one go
-- **Character Sheet Export**: Export character data as JSON or formatted text documents
-- **User Accounts**: Secure authentication with Supabase
-- **Data Persistence**: All characters and images saved to PostgreSQL database with Row Level Security
+Built with Next.js, TypeScript, Supabase, and Replicate AI, the platform combines interactive character customization with AI image generation and persistent character management.
 
-## Tech Stack
+## ✨ Features
 
-- **Frontend**: Next.js 16, React 19, TypeScript
-- **UI Components**: shadcn/ui with Tailwind CSS v4
-- **Database**: Supabase (PostgreSQL) with Row Level Security
-- **Authentication**: Supabase Auth
-- **AI Image Generation**: Replicate API (Stable Diffusion)
-- **Styling**: Tailwind CSS with custom design tokens
+### Character Customization
+- Create personalized anime characters.
+- Customize hair color, hairstyle, eye color, and clothing.
+- Define personality traits and background stories.
+- Configure character names and appearance details.
 
-## Getting Started
+### AI-Powered Image Generation
+- Generate anime-style artwork using Replicate AI.
+- Powered by Stable Diffusion.
+- Automatically construct image prompts from character details.
+- Save generated artwork with character information.
+
+### Character Gallery
+- Browse previously created characters.
+- View character details and generated artwork.
+- Manage and delete saved characters.
+- Keep character collections organized.
+
+### Batch Generation
+- Generate up to 10 random anime characters in one operation.
+- Automatically combine different appearance and personality attributes.
+
+### Character Sheet Export
+- Export character information as JSON.
+- Generate formatted text character sheets.
+- Preserve character customization details.
+
+### Authentication & Data Management
+- Secure user authentication with Supabase Auth.
+- PostgreSQL database for persistent storage.
+- Row Level Security (RLS) policies.
+- User-specific character and image management.
+
+## 🛠️ Tech Stack
+
+| Category | Technologies |
+|---|---|
+| Frontend | Next.js 16, React 19 |
+| Language | TypeScript |
+| UI | shadcn/ui |
+| Styling | Tailwind CSS v4 |
+| Database | Supabase, PostgreSQL |
+| Authentication | Supabase Auth |
+| AI Image Generation | Replicate API, Stable Diffusion |
+| Deployment | Vercel |
+
+## 🏗️ Project Architecture
+
+```text
+User
+  |
+  v
+Next.js Application
+  |
+  +---- Authentication
+  |       |
+  |       v
+  |    Supabase Auth
+  |
+  +---- Character Customization
+  |       |
+  |       v
+  |    Character Data
+  |
+  +---- Image Generation API
+  |       |
+  |       v
+  |    Replicate AI
+  |       |
+  |       v
+  |    Generated Artwork
+  |
+  +---- Database Operations
+          |
+          v
+       Supabase PostgreSQL
+          |
+          v
+       Character Gallery
+```
+
+## 📁 Project Structure
+
+```text
+app/
+├── page.tsx
+├── auth/
+│   ├── login/
+│   └── sign-up/
+├── dashboard/
+│   ├── page.tsx
+│   └── profile/
+├── api/
+│   ├── generate-image/
+│   ├── batch-generate/
+│   ├── export/
+│   ├── characters/
+│   ├── user/
+│   └── auth/sign-up/
+
+components/
+├── CharacterCreator.tsx
+├── CharacterGallery.tsx
+├── CharacterDetails.tsx
+├── CharacterSheetExport.tsx
+└── BatchGenerator.tsx
+
+lib/
+├── supabase/
+│   ├── client.ts
+│   ├── server.ts
+│   └── proxy.ts
+├── db.ts
+└── utils.ts
+
+scripts/
+└── 001_init_schema.sql
+```
+
+## 🚀 Getting Started
 
 ### Prerequisites
 
-- Node.js 18+ and pnpm
-- Supabase account (for database and auth)
-- Replicate API token (for AI image generation)
+- Node.js 18 or later
+- pnpm
+- Git
+- Supabase account
+- Replicate API account and API token
 
-### Installation
+### 1. Clone the Repository
 
-1. Clone the repository and install dependencies:
+```bash
+git clone https://github.com/haya2090/anime-generator.git
+cd anime-generator
+```
+
+### 2. Install Dependencies
+
 ```bash
 pnpm install
 ```
 
-2. Set up environment variables in your Vercel project settings:
+### 3. Configure Environment Variables
 
-**Required Variables:**
-- `NEXT_PUBLIC_SUPABASE_URL` - Your Supabase project URL
-- `NEXT_PUBLIC_SUPABASE_ANON_KEY` - Your Supabase anonymous key
-- `SUPABASE_SERVICE_ROLE_KEY` - Your Supabase service role key (for server-side operations)
-- `REPLICATE_API_TOKEN` - Your Replicate API token for image generation
+Create a `.env.local` file in the project root:
 
-### Running Locally
-
-```bash
-pnpm dev
-```
-
-Visit `http://localhost:3000` to view the application.
-
-## Project Structure
-
-```
-app/
-├── page.tsx                 # Landing page
-├── auth/
-│   ├── login/page.tsx      # Login page
-│   └── sign-up/page.tsx    # Sign up page
-├── dashboard/
-│   ├── page.tsx            # Main dashboard
-│   └── profile/page.tsx    # User profile settings
-├── api/
-│   ├── generate-image/     # AI image generation endpoint
-│   ├── batch-generate/     # Batch character generation
-│   ├── export/             # Character data export
-│   ├── characters/         # Character management
-│   ├── user/               # User profile management
-│   └── auth/sign-up/       # Sign up API
-components/
-├── CharacterCreator.tsx    # Character creation form
-├── CharacterGallery.tsx    # Character gallery display
-├── CharacterDetails.tsx    # Character detail modal
-├── CharacterSheetExport.tsx # Export functionality
-└── BatchGenerator.tsx      # Batch generation interface
-lib/
-├── supabase/
-│   ├── client.ts          # Client-side Supabase setup
-│   ├── server.ts          # Server-side Supabase setup
-│   └── proxy.ts           # Session proxy handling
-├── db.ts                   # Database utilities
-└── utils.ts                # Shared utilities
-scripts/
-└── 001_init_schema.sql    # Database schema migration
-```
-
-## Database Schema
-
-### Tables
-
-- **profiles**: User profile information (linked to auth.users)
-- **characters**: Saved anime character definitions with customization details
-- **generated_images**: AI-generated images linked to characters
-
-All tables have Row Level Security (RLS) enabled to ensure users can only access their own data.
-
-## API Endpoints
-
-### Character Management
-- `GET /api/characters` - Fetch user's characters
-- `DELETE /api/characters?id={id}` - Delete a character
-
-### Image Generation
-- `POST /api/generate-image` - Generate a character image from customization data
-- `POST /api/batch-generate` - Batch generate random characters
-
-### User Management
-- `GET /api/user` - Get current user profile
-- `PUT /api/user` - Update user profile
-
-### Export
-- `POST /api/export` - Export characters as JSON or text
-
-## Configuration
-
-### Environment Variables
-
-Create a `.env.local` file with the following variables:
-
-```
+```env
 NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
 SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
@@ -128,85 +161,89 @@ REPLICATE_API_TOKEN=your-replicate-token
 NEXT_PUBLIC_DEV_SUPABASE_REDIRECT_URL=http://localhost:3000/dashboard
 ```
 
-### Database Setup
+Use the environment variable names expected by your actual application code.
 
-The database schema is defined in `scripts/001_init_schema.sql`. To initialize:
+**Security:** Never expose `SUPABASE_SERVICE_ROLE_KEY` or `REPLICATE_API_TOKEN` in client-side code or commit them to GitHub.
 
-1. Connect to your Supabase project
-2. Run the SQL migration script in the SQL editor
+### 4. Set Up Supabase
 
-The migration creates:
-- User profiles table with auto-trigger for new users
-- Characters table with customization fields
-- Generated images table
-- Row Level Security policies
+1. Create a Supabase project.
+2. Open the SQL Editor.
+3. Execute `scripts/001_init_schema.sql`.
+4. Configure authentication and redirect URLs.
+5. Verify that Row Level Security is enabled on the relevant tables.
 
-## Deployment
+The database includes:
 
-### Deploy to Vercel
+| Table | Purpose |
+|---|---|
+| profiles | User profile information |
+| characters | Character customization and saved character data |
+| generated_images | Generated artwork linked to characters |
 
-1. Push your code to GitHub
-2. Connect your repository to Vercel
-3. Add environment variables in Vercel project settings
-4. Deploy!
+### 5. Run the Application
 
 ```bash
-vercel
+pnpm dev
 ```
 
-## Features in Detail
+Open [http://localhost:3000](http://localhost:3000).
 
-### Character Customization
+## 🔌 API Endpoints
 
-Users can customize:
-- Character name
-- Hair color (10 options)
-- Hair style (8 options)
-- Eye color (8 options)
-- Clothing style (8 options)
-- Personality traits (multiple select)
-- Background story (free text)
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/characters` | Fetch user characters |
+| DELETE | `/api/characters?id={id}` | Delete a character |
+| POST | `/api/generate-image` | Generate character artwork |
+| POST | `/api/batch-generate` | Generate multiple characters |
+| GET | `/api/user` | Retrieve user profile |
+| PUT | `/api/user` | Update user profile |
+| POST | `/api/export` | Export character information |
 
-### AI Generation
+## 🎭 Character Customization Options
 
-Uses Replicate's Stable Diffusion model to generate anime-style character artwork based on customization parameters. The prompt is automatically constructed from user inputs.
+| Attribute | Available Options |
+|---|---|
+| Hair Color | 10 options |
+| Hair Style | 8 options |
+| Eye Color | 8 options |
+| Clothing Style | 8 options |
+| Personality | Multiple selectable traits |
+| Background Story | Custom text |
 
-### Gallery Management
+## 🔐 Security & Data Privacy
 
-- View all created characters
-- See character details including appearance and personality
-- Delete unwanted characters
-- Export character information
+- Supabase Auth handles user authentication.
+- PostgreSQL stores character and image metadata.
+- Row Level Security restricts access to authorized user data.
+- Sensitive API keys are intended for server-side use.
+- Server-side API routes handle protected operations.
 
-### Batch Generation
+## 🌱 Future Enhancements
 
-Generate up to 10 random anime characters at once. Each character has random combinations of appearance and personality traits.
+- Community character gallery.
+- Character sharing between users.
+- Likes and comments.
+- Advanced image generation controls.
+- Character relationship mapping.
+- Custom themes and personalization.
+- Mobile application support.
 
-## Error Handling
+## ⚠️ Notes
 
-The application includes comprehensive error handling:
-- Missing API keys prompt users to add them
-- Failed image generation shows user-friendly error messages
-- Database errors are caught and logged
-- Authentication errors redirect to login
+AI-generated artwork depends on the selected Replicate model, prompt quality, and API availability. Generated images may vary between requests.
 
-## Future Enhancements
+## 🌐 Live Demo
 
-- [ ] Share character designs with other users
-- [ ] Community gallery of popular characters
-- [ ] Advanced image generation options
-- [ ] Character relationship mapping
-- [ ] Mobile app
-- [ ] Social features (likes, comments)
-- [ ] Custom theme customization
+[Anime Character Generator](https://anime-generator.vercel.app)
 
-## Support
+## 📄 License
 
-For issues or questions, please check:
-- The application at https://anime-generator.vercel.app
-- Supabase documentation at https://supabase.com/docs
-- Replicate documentation at https://replicate.com/docs
+Refer to the repository's LICENSE file for licensing information.
 
-## License
+---
 
-MIT
+**Developed by Shainaz Khan**
+
+[GitHub](https://github.com/haya2090) · [LinkedIn](https://www.linkedin.com/in/shainaz-khan-29a820323/)
